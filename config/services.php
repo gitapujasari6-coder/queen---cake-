@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'queen_cake' => [
+        'whatsapp_number' => env('QUEEN_CAKE_WHATSAPP_NUMBER', '6281234567890'),
+    ],
+
 ];

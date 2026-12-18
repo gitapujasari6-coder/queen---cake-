@@ -75,11 +75,16 @@
 
         @php
             $waText = urlencode("Halo Queen Cake, saya ingin konfirmasi pesanan {$pesanan->kode_pesanan} atas nama {$pesanan->pelanggan->nama_pelanggan}. Total tagihan Rp " . number_format($pesanan->total_tagihan, 0, ',', '.'));
+            $waNumberDigits = preg_replace('/\D+/', '', $waNumber ?? '');
         @endphp
         <div class="mt-3">
-            <a href="https://wa.me/6281234567890?text={{ $waText }}" target="_blank" class="btn btn-teal">
-                Konfirmasi via WhatsApp Queen Cake
-            </a>
+            @if(! empty($waNumberDigits))
+                <a href="https://wa.me/{{ $waNumberDigits }}?text={{ $waText }}" target="_blank" class="btn btn-teal">
+                    Konfirmasi via WhatsApp Queen Cake
+                </a>
+            @else
+                <span class="text-muted">Nomor WhatsApp Queen Cake belum dikonfigurasi.</span>
+            @endif
         </div>
     </div>
 @endif

@@ -92,6 +92,8 @@ class CatalogController extends Controller
                 ->get();
         }
 
-        return view('pelanggan.lacak', compact('kode', 'pesanan', 'riwayatSaya'));
+        $waNumber = (string) config('services.queen_cake.whatsapp_number', '6281234567890');
+
+        return view('pelanggan.lacak', compact('kode', 'pesanan', 'riwayatSaya', 'waNumber'));
     }
 }
